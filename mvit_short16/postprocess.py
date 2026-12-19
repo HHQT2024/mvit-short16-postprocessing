@@ -4,11 +4,9 @@ from pathlib import Path
 import numpy as np
 
 from .runtime import LABELS
-from .workflow import STATES, decode
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 ONLINE_METHOD = "hmm_forward_hysteresis_3s"
-OFFLINE_METHOD = "offline_workflow_hsmm"
 
 
 def probabilities(prediction):
@@ -64,20 +62,3 @@ class OnlineHMM:
             self.current, self.onset = self.candidate, self.candidate_start
         self.last_timestamp = stamp
         return format_result(prediction, self.current, self.onset, ONLINE_METHOD)
-
-
-def offline_results(predictions):
-    if len(predictions) < len(STATES):
-        raise ValueError(f"Offline HSMM requires at least {len(STATES)} full-window predictions.")
-    config = json.loads((ASSETS / "frozen_postprocess_config.json").read_text(encoding="utf-8"))
-    if config["class_ids"] != STATES.tolist():
-        raise ValueError("The frozen workflow config does not match the decoder.")
-    score = np.asarray([probabilities(item) for item in predictions])
-    emissions = np.log(np.maximum(np.round(score, 5), 1e-12))
-    _, phases, boundaries = decode(
-        emissions, [np.arange(len(predictions))], config["duration_prior"],
-        config["selected_weight"], config["radius_frames"],
-    )
-    for start, finish in zip(boundaries[0]["updated"], boundaries[0]["updated"][1:]):
-        for index in range(start, finish):
-            yield format_result(predictions[index], int(phases[index]), float(predictions[start]["timestamp"]), OFFLINE_METHOD)

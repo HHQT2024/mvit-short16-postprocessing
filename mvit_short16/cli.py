@@ -12,7 +12,7 @@ import time
 import cv2
 import torch
 
-from .postprocess import OnlineHMM, offline_results
+from .postprocess import OnlineHMM
 from .runtime import Short16Runtime
 from .window import FrameWindow
 
@@ -22,8 +22,8 @@ CHECKPOINT_SHA256 = "d13b9ecabcbbfa16a001704903e278476070e3483fb8a6f8b03dfff51d4
 
 
 def verify_checkpoint(path):
-    if not path.is_file():
-        raise ValueError("Missing weights/checkpoint-best.pth. Extract the release bundle.")
+    if not path.is_file() or path.stat().st_size != 449894038:
+        raise ValueError("Incomplete weights/checkpoint-best.pth. Extract the full online ZIP from the latest release.")
     digest = hashlib.sha256()
     with path.open("rb") as file:
         for block in iter(lambda: file.read(4 * 1024 * 1024), b""):
@@ -121,15 +121,6 @@ def run(args):
 
     with closing(frames):
         stream = predict(runtime, frames)
-        if args.mode == "offline":
-            records = [record for _, record in stream]
-            results = list(offline_results(records))
-            with args.output.open("x", encoding="utf-8") as output:
-                for row in results:
-                    print(json.dumps(row, ensure_ascii=False), file=output)
-            print(f"{len(results)} offline results written to {args.output}.")
-            return
-
         current_session = None
         count = 0
         log = args.output.open("x", encoding="utf-8") if args.output else nullcontext(None)
@@ -150,18 +141,15 @@ def run(args):
 
 def main():
     parser = argparse.ArgumentParser(description="MViT short16 epoch 39 stage inference")
-    parser.add_argument("mode", choices=("online", "offline"))
+    parser.add_argument("mode", choices=("online",))
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--video", type=Path, help="Local video")
     source.add_argument("--rtsp", action="store_true", help="Read MVIT_RTSP_URL or prompt for the URL")
     parser.add_argument("--output", type=Path, help="New JSONL output path")
     parser.add_argument("--max-predictions", type=int, default=0, help="Optional online output count")
-    parser.add_argument("--complete-workflow", action="store_true", help="Confirm offline video contains one full workflow")
     args = parser.parse_args()
     if args.max_predictions < 0:
         parser.error("--max-predictions cannot be negative")
-    if args.mode == "offline" and (not args.video or not args.output or not args.complete_workflow or args.max_predictions):
-        parser.error("offline requires --video, --output and --complete-workflow, with no output limit")
     try:
         run(args)
     except KeyboardInterrupt:
