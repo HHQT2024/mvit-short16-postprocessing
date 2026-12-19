@@ -1,6 +1,6 @@
 # Official checkpoint
 
-Extract the release bundle to obtain `checkpoint-best.pth` in this directory.
+Git LFS stores the official checkpoint at `weights/checkpoint-best.pth`. For a Git checkout, run `git lfs pull`. The [complete Windows release ZIP](https://github.com/HHQT2024/mvit-short16-postprocessing/releases/download/v1.0.0/mvit-short16-postprocessing-v1.0.0-windows.zip) also contains the checkpoint.
 
 - Epoch 39 / short16
 - Size 449,894,038 bytes

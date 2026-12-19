@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 *.pth
+!weights/checkpoint-best.pth
 *.mp4
 *.jsonl
 *.zip
