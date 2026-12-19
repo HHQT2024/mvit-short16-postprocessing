@@ -1,0 +1,27 @@
+{
+  "source": "manual-design",
+  "scope": "Realtime phase progression prior for the current 9-phase inference contract",
+  "cadence": "per inference step; stay and progression probabilities are both represented in the matrix",
+  "class_names": [
+    "Idle",
+    "Patient_In",
+    "Transfer",
+    "Anesthesia",
+    "Disinfection",
+    "Draping",
+    "Operation",
+    "Undraping",
+    "Patient_Out"
+  ],
+  "transition_probabilities": [
+    [0.98, 0.02, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00],
+    [0.00, 0.98, 0.02, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00],
+    [0.00, 0.00, 0.98, 0.01, 0.00, 0.00, 0.00, 0.00, 0.01],
+    [0.00, 0.00, 0.00, 0.98, 0.02, 0.00, 0.00, 0.00, 0.00],
+    [0.00, 0.00, 0.00, 0.00, 0.98, 0.02, 0.00, 0.00, 0.00],
+    [0.00, 0.00, 0.00, 0.00, 0.00, 0.98, 0.02, 0.00, 0.00],
+    [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.98, 0.02, 0.00],
+    [0.00, 0.00, 0.02, 0.00, 0.00, 0.00, 0.00, 0.98, 0.00],
+    [0.02, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.98]
+  ]
+}

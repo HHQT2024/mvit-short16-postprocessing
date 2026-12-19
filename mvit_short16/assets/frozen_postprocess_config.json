@@ -1,0 +1,130 @@
+{
+  "method": "offline complete-session 11-state workflow HSMM",
+  "states": [
+    "Idle_pre",
+    "Patient_In",
+    "Transfer_in",
+    "Anesthesia",
+    "Disinfection",
+    "Draping",
+    "Operation",
+    "Undraping",
+    "Transfer_out",
+    "Patient_Out",
+    "Idle_post"
+  ],
+  "class_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    2,
+    8,
+    0
+  ],
+  "assumption": "Each input session contains the full prescribed phase workflow; first and last states are Idle.",
+  "uses_future_predictions": true,
+  "duration_prior_fit_split": "train",
+  "duration_prior": [
+    {
+      "state": "Idle_pre",
+      "n": 26,
+      "median": 15.0,
+      "mu": 3.758355320461086,
+      "sigma": 1.9098616010104448
+    },
+    {
+      "state": "Patient_In",
+      "n": 26,
+      "median": 13.5,
+      "mu": 2.6091998557085083,
+      "sigma": 0.35
+    },
+    {
+      "state": "Transfer_in",
+      "n": 26,
+      "median": 88.5,
+      "mu": 4.713592119615953,
+      "sigma": 0.9973331382135157
+    },
+    {
+      "state": "Anesthesia",
+      "n": 26,
+      "median": 871.5,
+      "mu": 6.644349947309322,
+      "sigma": 0.6683448616872989
+    },
+    {
+      "state": "Disinfection",
+      "n": 26,
+      "median": 233.0,
+      "mu": 5.31437480108381,
+      "sigma": 0.3922072185463743
+    },
+    {
+      "state": "Draping",
+      "n": 26,
+      "median": 66.5,
+      "mu": 4.14026038360355,
+      "sigma": 0.6749554511533885
+    },
+    {
+      "state": "Operation",
+      "n": 26,
+      "median": 2476.0,
+      "mu": 7.731538713910653,
+      "sigma": 0.856203408879714
+    },
+    {
+      "state": "Undraping",
+      "n": 26,
+      "median": 145.5,
+      "mu": 4.967514103303484,
+      "sigma": 0.49088560631890926
+    },
+    {
+      "state": "Transfer_out",
+      "n": 26,
+      "median": 115.0,
+      "mu": 4.823203856663126,
+      "sigma": 0.7735358850344839
+    },
+    {
+      "state": "Patient_Out",
+      "n": 26,
+      "median": 22.5,
+      "mu": 3.251226593640043,
+      "sigma": 0.5096082792327797
+    },
+    {
+      "state": "Idle_post",
+      "n": 26,
+      "median": 275.0,
+      "mu": 5.914151455228796,
+      "sigma": 0.8757456565434069
+    }
+  ],
+  "decoder": "emission Viterbi plus bounded segmental MAP duration refinement",
+  "emissions": "softmax rounded to 5 decimals, matching existing workflow script",
+  "radius_frames": 180,
+  "candidate_weights": [
+    0.0,
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "selection": "validation macro-F1, boundary-F1@15s tie-break",
+  "selected_weight": 0.0,
+  "validation_predictions_sha256": "0ffde004ff44a1736654ab454b6899f9bee1334963e9759f1371ee28fdf6b8f9",
+  "train_annotation_sha256": "3050dc56a0e893242b1f8d2736d6ad74c5921404926e359502ddc7e52a5609fc",
+  "workflow_source_sha256": "90815eddb2068ca03b413a647320d51d6f86364892f19215c7aa4ada0d8ed67b",
+  "evaluation_source_sha256": "ebed04403ccb920956b126e4646371dcd7082d5fedd87e4fcd958ad950faae5d",
+  "test_used_to_select_parameters": false
+}
